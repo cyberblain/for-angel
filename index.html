@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Angel &middot; One Month</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f7ecf0; --rose:#e8a6b8; --gold:#e5c07b; --deep:#1a0d17; --plum:#2a1226;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 700px at 15% -10%, #3d1730 0%, transparent 60%),
+      radial-gradient(900px 600px at 90% 10%, #4a1b2e 0%, transparent 55%),
+      linear-gradient(180deg,#1a0d17 0%, #22101f 45%, #170b14 100%);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-weight:300;
+    letter-spacing:.01em;
+    overflow-x:hidden;
+  }
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .petal{position:absolute;top:-10vh;width:14px;height:14px;border-radius:60% 0 60% 0;
+    background:linear-gradient(135deg, rgba(232,166,184,.55), rgba(229,192,123,.25));
+    filter:blur(.3px);animation:fall linear infinite}
+  @keyframes fall{
+    0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+    10%{opacity:.8}
+    100%{transform:translate3d(6vw,110vh,0) rotate(320deg);opacity:0}
+  }
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 24px}
+  header{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 0}
+  .kicker{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);opacity:.9;margin-bottom:28px}
+  h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(4rem,16vw,9rem);line-height:.9;margin:0;letter-spacing:.01em}
+  h1 em{font-style:italic;color:var(--rose)}
+  .sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.1rem,3.4vw,1.6rem);opacity:.85;margin-top:26px;max-width:32ch;line-height:1.6}
+  .rule{width:1px;height:70px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);margin:44px auto}
+  .scroll{font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);opacity:.7}
+  section{padding:96px 0;border-top:1px solid rgba(232,166,184,.12)}
+  .label{font-size:.7rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:26px}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2rem,6vw,3.1rem);line-height:1.15;margin:0 0 28px}
+  h2 em{font-style:italic;color:var(--rose)}
+  p{font-size:1.02rem;line-height:1.9;color:#ecd9e2;margin:0 0 22px;max-width:60ch}
+  .counter{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 8px}
+  .cell{border:1px solid rgba(232,166,184,.22);border-radius:18px;padding:22px 10px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0))}
+  .num{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--gold)}
+  .cap{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin-top:8px}
+  .letter{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.95;font-weight:300;color:#f3e2e9}
+  .letter p{font-size:inherit;line-height:inherit;max-width:none}
+  .letter .drop::first-letter{font-size:3.6em;float:left;line-height:.82;padding:.08em .12em 0 0;color:var(--rose);font-style:italic}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+  .card{border:1px solid rgba(232,166,184,.18);border-radius:20px;padding:26px 22px;background:rgba(255,255,255,.03);transition:transform .5s ease,border-color .5s ease,background .5s ease}
+  .card:hover{transform:translateY(-4px);border-color:rgba(229,192,123,.45);background:rgba(255,255,255,.05)}
+  .card h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:1.3rem;margin:0 0 10px;color:var(--rose)}
+  .card p{font-size:.92rem;line-height:1.7;margin:0;opacity:.9}
+  .timeline{position:relative;margin:46px 0 0;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(232,166,184,.15))}
+  .t-item{position:relative;margin-bottom:38px}
+  .t-item::before{content:"";position:absolute;left:-26px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--deep);border:1px solid var(--gold);box-shadow:0 0 0 4px rgba(229,192,123,.08)}
+  .t-date{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .t-item p{margin:0;font-size:.98rem;line-height:1.8}
+  .quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.4rem,4.4vw,2.1rem);line-height:1.6;text-align:center;color:#f7e7ee;max-width:24ch;margin:0 auto}
+  .heart{display:block;width:26px;height:26px;margin:38px auto 0;animation:beat 2.6s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(1)}36%{transform:scale(1.1)}}
+  footer{text-align:center;padding:90px 24px 70px;border-top:1px solid rgba(232,166,184,.12)}
+  .sign{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--rose)}
+  .small{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;opacity:.4;margin-top:26px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:620px){
+    .cards{grid-template-columns:1fr}
+    .counter{grid-template-columns:repeat(2,1fr)}
+    section{padding:72px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .petal{display:none}
+    .reveal{opacity:1;transform:none}
+    .heart{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">19 November &nbsp;&middot;&nbsp; 19 December</div>
+    <h1>For <em>Angel</em></h1>
+    <div class="sub">One month of you, and I already know this was the best thing that happened to me this year.</div>
+    <div class="rule"></div>
+    <div class="scroll">scroll gently</div>
+  </header>
+
+  <section class="reveal">
+    <div class="label">Time with you</div>
+    <h2>One month, <em>counted in hours</em></h2>
+    <div class="counter">
+      <div class="cell"><div class="num" id="d">30</div><div class="cap">Days</div></div>
+      <div class="cell"><div class="num" id="h">00</div><div class="cap">Hours</div></div>
+      <div class="cell"><div class="num" id="m">00</div><div class="cap">Minutes</div></div>
+      <div class="cell"><div class="num" id="s">00</div><div class="cap">Seconds</div></div>
+    </div>
+    <p style="margin-top:30px">And every one of them, you were on my mind.</p>
+  </section>
+
+  <section class="reveal">
+    <div class="label">A letter</div>
+    <div class="letter">
+      <p class="drop">Angel,</p>
+      <p>One month ago today, something quietly changed in my life and it had your name on it. I did not know then how much I would look forward to your messages, or how quickly your voice would become the part of my day I wait for.</p>
+      <p>You have a way of making ordinary things feel warm. A simple &ldquo;have you eaten?&rdquo; lands differently when it comes from you. You listen, you notice, and you care in a way that is rare. I notice all of it, even when I do not say it out loud.</p>
+      <p>I am not going to pretend I am perfect at this. But I know what I feel, and I know it is steady. I want to keep learning you, keep choosing you, and keep building something that gets better with time.</p>
+      <p>Thank you for this month. Thank you for your patience, your softness, and the way you laugh. Here is to the next month, and the many after it.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label">What I love</div>
+    <h2>Small things, <em>honestly</em></h2>
+    <div class="cards">
+      <div class="card"><h3>Your laugh</h3><p>It arrives before you can stop it, and it makes whatever room we are in feel lighter.</p></div>
+      <div class="card"><h3>Your kindness</h3><p>You care about people properly, not for show. It is one of the first things I admired in you.</p></div>
+      <div class="card"><h3>Your honesty</h3><p>You say the true thing, gently. I never have to guess where I stand with you.</p></div>
+      <div class="card"><h3>Your mind</h3><p>The way you think through things, your plans, your dreams. I like listening to you work it all out.</p></div>
+      <div class="card"><h3>Your presence</h3><p>Even from far away, you make me feel accompanied. That is not a small thing.</p></div>
+      <div class="card"><h3>Your heart</h3><p>It has been handled badly before, and still it chose to be soft with me. I do not take that lightly.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label">Our story so far</div>
+    <h2>The first <em>chapter</em></h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">19 November</div>
+        <p>The day it started. I did not know it yet, but that was the day my ordinary routine got a favourite person in it.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">The first weeks</div>
+        <p>Late conversations, small confessions, that stage where every message felt like a gift. I remember all of it.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">The quiet days</div>
+        <p>The days we did not have much to say, and it still felt comfortable. That is how I knew this was real.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">19 December</div>
+        <p>One month. Same person, deeper feeling. And I am only getting started with you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="quote">&ldquo;Of all the good things that happened to me this year, you are the one I would choose again.&rdquo;</p>
+    <svg class="heart" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 21s-7.5-4.7-9.3-9.2C1.4 8.2 3.4 5 6.6 5c2 0 3.4 1.1 4.2 2.3l1.2 1.7 1.2-1.7C14 6.1 15.4 5 17.4 5c3.2 0 5.2 3.2 3.9 6.8C19.5 16.3 12 21 12 21z" stroke="#e8a6b8" stroke-width="1.1"/>
+    </svg>
+  </section>
+</div>
+
+<footer>
+  <div class="sign">Yours, Michael</div>
+  <div class="small">Nineteen &middot; Eleven &middot; Twenty Twenty Six &mdash; one month</div>
+</footer>
+
+<script>
+  // falling petals
+  const petals = document.getElementById('petals');
+  const count = window.innerWidth < 620 ? 12 : 22;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (12 + Math.random() * 14) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's';
+    p.style.transform = 'scale(' + (0.5 + Math.random()) + ')';
+    p.style.opacity = 0.25 + Math.random() * 0.5;
+    petals.appendChild(p);
+  }
+
+  // counter since 19 Nov 2026, 00:00 local
+  const start = new Date(2026, 10, 19, 0, 0, 0);
+  function tick(){
+    const diff = Math.max(0, Date.now() - start.getTime());
+    const s = Math.floor(diff / 1000);
+    document.getElementById('d').textContent = Math.floor(s / 86400);
+    document.getElementById('h').textContent = String(Math.floor(s % 86400 / 3600)).padStart(2,'0');
+    document.getElementById('m').textContent = String(Math.floor(s % 3600 / 60)).padStart(2,'0');
+    document.getElementById('s').textContent = String(s % 60).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
