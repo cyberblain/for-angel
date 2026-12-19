@@ -92,7 +92,7 @@
 
 <div class="wrap">
   <header>
-    <div class="kicker">19 November &nbsp;&middot;&nbsp; 19 December</div>
+    <div class="kicker"><span id="since">19 November</span> &nbsp;&middot;&nbsp; <span id="today">19 December</span></div>
     <h1>For <em>Angel</em></h1>
     <div class="sub">One month of you, and I already know this was the best thing that happened to me this year.</div>
     <div class="rule"></div>
@@ -101,7 +101,8 @@
 
   <section class="reveal">
     <div class="label">Time with you</div>
-    <h2>One month, <em>counted in hours</em></h2>
+    <h2><span id="monthWord">One month</span>, <em>counted in hours</em></h2>
+    <p id="nextLine" style="margin:14px 0 0;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.85"></p>
     <div class="counter">
       <div class="cell"><div class="num" id="d">30</div><div class="cap">Days</div></div>
       <div class="cell"><div class="num" id="h">00</div><div class="cap">Hours</div></div>
@@ -109,6 +110,11 @@
       <div class="cell"><div class="num" id="s">00</div><div class="cap">Seconds</div></div>
     </div>
     <p style="margin-top:30px">And every one of them, you were on my mind.</p>
+  </section>
+
+  <section class="reveal">
+    <div class="label">This month</div>
+    <p class="letter" id="monthNote" style="font-style:italic"></p>
   </section>
 
   <section class="reveal">
@@ -160,8 +166,8 @@
         <p>The days we did not have much to say, and it still felt comfortable. That is how I knew this was real.</p>
       </div>
       <div class="t-item">
-        <div class="t-date">19 December</div>
-        <p>One month. Same person, deeper feeling. And I am only getting started with you.</p>
+        <div class="t-date" id="lastDate">19 December</div>
+        <p><span id="lastMonth">One month</span>. Same person, deeper feeling. And I am only getting started with you.</p>
       </div>
     </div>
   </section>
@@ -194,8 +200,57 @@
     petals.appendChild(p);
   }
 
+  // ---- month engine: rolls over on the 19th of every month ----
+  const ANNIV_DAY = 19, ANNIV_MONTH = 10, ANNIV_YEAR = 2026; // 19 November 2026
+  const startDate = new Date(ANNIV_YEAR, ANNIV_MONTH, ANNIV_DAY, 0, 0, 0);
+  const WORDS = ['Day one','One month','Two months','Three months','Four months','Five months','Six months','Seven months','Eight months','Nine months','Ten months','Eleven months','One year'];
+  const NOTES = [
+    'Day one. The beginning, quiet and unannounced, of my favourite chapter.',
+    'One month in, and you already feel like part of my everyday. I notice the small things you do, and I keep them.',
+    'Two months. The fireworks settled and something better stayed: comfort, honesty, and the sound of your voice.',
+    'Three months with you. I know your moods better now, and I like every version of you.',
+    'Four months. We have had easy days and harder ones, and I have not once wanted to be anywhere else.',
+    'Five months. You are the person I want to tell things to first. That has not changed.',
+    'Six months. Half a year of choosing each other on purpose, not by accident.',
+    'Seven months. If this is what steady feels like, I understand now why people stay.',
+    'Eight months. I am still learning you, and I hope I never stop.',
+    'Nine months. Long enough that you feel like home, short enough that I still get excited when you call.',
+    'Ten months. Same hands, same plans, deeper everything.',
+    'Eleven months. Almost a year of you, and I am already thinking about the next one.',
+    'One year. And still, every 19th, I remember how lucky I got.'
+  ];
+  function monthsElapsed(now){
+    let m = (now.getFullYear() - ANNIV_YEAR) * 12 + (now.getMonth() - ANNIV_MONTH);
+    if (now.getDate() < ANNIV_DAY) m--;
+    return Math.max(0, m);
+  }
+  function monthLabel(n){
+    if (n < WORDS.length) return WORDS[n];
+    return (n + 1) + ' months';
+  }
+  function nextAnniversary(now){
+    const d = new Date(now.getFullYear(), now.getMonth(), ANNIV_DAY, 0, 0, 0);
+    if (now.getDate() >= ANNIV_DAY) d.setMonth(d.getMonth() + 1);
+    return d;
+  }
+  function paint(){
+    const now = new Date();
+    const n = monthsElapsed(now);
+    document.getElementById('monthWord').textContent = monthLabel(n);
+    document.getElementById('lastMonth').textContent = monthLabel(n);
+    document.getElementById('monthNote').textContent = NOTES[n % NOTES.length];
+    const fmt = { day: 'numeric', month: 'long' };
+    document.getElementById('today').textContent = now.toLocaleDateString('en-GB', fmt);
+    document.getElementById('lastDate').textContent = now.toLocaleDateString('en-GB', fmt);
+    const next = nextAnniversary(now);
+    const days = Math.ceil((next - now) / 86400000);
+    document.getElementById('nextLine').textContent = days <= 1 ? 'The next chapter is tomorrow' : 'Next chapter in ' + days + ' days';
+  }
+  paint();
+  setInterval(paint, 60000);
+
   // counter since 19 Nov 2026, 00:00 local
-  const start = new Date(2026, 10, 19, 0, 0, 0);
+  const start = startDate;
   function tick(){
     const diff = Math.max(0, Date.now() - start.getTime());
     const s = Math.floor(diff / 1000);
